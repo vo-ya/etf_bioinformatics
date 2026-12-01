@@ -47,5 +47,18 @@ for ax,vals,title,ylabel in [(axes[0],[100,100],'Gene A: same raw count','Assign
  ax.bar(['Sample 1','Sample 2'],vals,color=['#0d7377','#ad4936']);ax.set(title=title,ylabel=ylabel);ax.set_ylim(0,max(vals)*1.25)
  for i,v in enumerate(vals):ax.text(i,v*1.04,f'{v:,.0f}',ha='center')
 save(fig,'composition')
-(HERE/'workflow.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" role="img" aria-labelledby="t d"><title id="t">From cultures to RNA-seq counts</title><desc id="d">Independent cultures provide RNA. Library preparation samples fragments, sequencing produces reads, assignment produces a gene-by-sample matrix, and a model compares conditions.</desc><rect width="1100" height="390" fill="#fcfcfa"/><g font-family="sans-serif" fill="#14243b"><text x="40" y="55" font-size="28">Control: C1 · C2 · C3    /    Treated: T1 · T2 · T3</text><g font-size="26"><text x="40" y="145">RNA</text><text x="200" y="145">Fragments</text><text x="420" y="145">Reads</text><text x="610" y="145">Assignments</text><text x="870" y="145">Count matrix</text></g><g stroke="#0d7377" stroke-width="4"><path d="M110 135H170m-12 -8 12 8-12 8M340 135H390m-12 -8 12 8-12 8M510 135H580m-12 -8 12 8-12 8M785 135H840m-12 -8 12 8-12 8" fill="none"/></g><text x="40" y="240" font-size="24">Preparation and sampling affect what we observe.</text><text x="40" y="285" font-size="24">Sample metadata tells us which conditions and batches to compare.</text><text x="40" y="340" font-size="21" fill="#526071">Counts are observations; a condition effect is an inference.</text></g></svg>''')
+(HERE/'workflow.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 390" role="img" aria-labelledby="t d">
+<title id="t">From cultures to RNA-seq counts</title>
+<desc id="d">Common short-read RNA-seq: independent cultures provide RNA, which is copied into complementary DNA and prepared as a library. Sequencing produces reads, assigned to genes using a reference and annotation. Assigned fragments are counted per gene and sample.</desc>
+<rect width="1100" height="390" fill="#fcfcfa"/>
+<g font-family="sans-serif" fill="#14243b">
+<text x="40" y="48" font-size="27">Control: C1 · C2 · C3    /    Treated: T1 · T2 · T3</text>
+<text x="40" y="88" font-size="22" fill="#526071">A common short-read RNA-seq workflow</text>
+<g font-size="26"><text x="40" y="160">RNA</text><text x="175" y="160">cDNA library</text><text x="430" y="160">Reads</text><text x="610" y="160">Gene assignment</text><text x="895" y="160">Count matrix</text></g>
+<g stroke="#0d7377" stroke-width="4" fill="none"><path d="M110 150H155m-12 -8 12 8-12 8M350 150H405m-12 -8 12 8-12 8M520 150H585m-12 -8 12 8-12 8M835 150H875m-12 -8 12 8-12 8"/></g>
+<g font-size="20" fill="#526071"><text x="175" y="197">Complementary DNA</text><text x="610" y="197">Reference + annotation</text></g>
+<text x="40" y="264" font-size="25">For each sample: count fragments assigned to each gene.</text>
+<text x="40" y="306" font-size="25">One matrix entry = one gene’s assigned count in one sample.</text>
+<text x="40" y="355" font-size="22" fill="#526071">Preparation and assignment rules affect which fragments are counted.</text>
+</g></svg>''')
 print('Wrote six original figures.')
