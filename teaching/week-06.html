@@ -3,7 +3,7 @@
 <section><h2>120 teaching minutes</h2><div class="table-scroll"><table><thead><tr><th>Teaching minutes</th><th>Slides</th><th>Activity and expected result</th></tr></thead><tbody>
 <tr><td>00–15</td><td>1–7</td><td>Use five minutes for the two RNA reminders (slides 2–3): bases, transcription, and the roles of mRNA, rRNA, and tRNA. Use the remaining ten minutes to reconnect to DNA variants, introduce RNA abundance and preparation, and ask why resequencing C1 is not a new biological replicate.</td></tr>
 <tr><td>15–35</td><td>8–11</td><td>Trace the two isoforms, classify shared and junction reads, and read the small count matrix with its metadata.</td></tr>
-<tr><td>35–55</td><td>12–16</td><td>Work CPM, spend about eight minutes with the normalization calculator, and contrast relative scaling with absolute RNA claims. Keep TPM conceptual.</td></tr>
+<tr><td>35–55</td><td>12–16</td><td>Work CPM, spend about eight minutes with the normalization calculator, and contrast relative scaling with absolute RNA claims. Use the separate two-transcript TPM example on slide 16.</td></tr>
 <tr><td>Break, if used</td><td>After 16</td><td>Ten minutes outside teaching time. Resume at teaching minute 55, elapsed minute 65.</td></tr>
 <tr><td>55–75</td><td>17–20</td><td>Compare six-sample plots, distribute sample cards across batches, and interpret/recolour PCA. Do not automatically remove T3.</td></tr>
 <tr><td>75–100</td><td>21–27</td><td>Fold change (4 min), variability and p-values (5), multiple-testing tool (6), adjusted-p example (3), volcano thresholds and small effects (7).</td></tr>
@@ -12,6 +12,7 @@
 </tbody></table></div><p>Formal likelihoods, dispersion fitting, full FASTQ processing, EM derivations, gene-set enrichment, and neural-network methods are outside the core. Do not turn optional discussion into an extra required block.</p></section>
 <section><h2>Worked answers</h2><ul>
 <li><strong>Composition:</strong> A/B/C remain 100; D changes 100→900. Totals 400/1200; A CPM 250,000/83,333.3. Relative ratio factors 1/1 retain A=100/100. Doubling all sample-2 counts instead gives factors 1/2. No positive row across all samples means undefined factors.</li>
+<li><strong>TPM:</strong> in a separate two-transcript library, A has 100 counts over 1 kb and B has 200 over 2 kb. Both give 100 counts/kb; the rates sum to 200, so each has 500,000 TPM. This toy uses nominal lengths; production quantifiers use effective lengths and estimated assignments. TPM is relative and must not replace DESeq2 count input.</li>
 <li><strong>Main matrix:</strong> estimated relative factors 1,2,1,1,2,1 recover the planted multipliers. Library totals are 3,020; 6,070; 3,006; 3,041; 6,108; 3,208. A displayed subset must not supply the full-library denominator.</li>
 <li><strong>Replicates:</strong> G08 controls 20, 22, 18 and treated 80, 88, 72; G10 has treated 20, 22, 198. Both have mean ratio 4 and descriptive log₂FC 2. Ask which sample drives G10 and what evidence could distinguish an error from a real unusual response.</li>
 <li><strong>PCA:</strong> log₂(normalized+1), genes centered, no variance scaling. T3 differs from T1/T2. Axis signs are arbitrary; recolouring by batch changes labels only. No batch effect was planted. The figure is not a statistical test.</li>
