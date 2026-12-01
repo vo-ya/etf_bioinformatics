@@ -2,20 +2,20 @@
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 entries=[
-('01-normalization','Normalization: what changed in the denominator?',12,'normalization', '''
+('01-normalization','Normalization: what changed in the denominator?',14,'normalization', '''
 <p>All counts are invented. Predict what happens to A when only D increases. The whole four-gene library is shown; this is not a selected subset of a larger library.</p>
 <div class="controls"><button id="depth" disabled>Double every count in sample 2</button><button id="composition" disabled>Increase only D</button><button id="reset" disabled>Reset equal libraries</button></div>
 <div class="table-scroll"><table><thead><tr><th>Gene</th><th>Sample 1</th><th>Sample 2</th></tr></thead><tbody id="matrix"></tbody></table></div><p id="error" role="status"></p>
 <p class="result" id="summary" aria-live="polite">Equal libraries: each gene has 100 fragments in each sample.</p><div id="output" class="table-scroll"></div>
 <p class="note">CPM divides by the total counted fragments. Median-of-ratios uses genes positive in every sample and assumes a stable reference across genes; factors here are rescaled to sample 1 = 1. It can resist a few abundant changes but does not establish absolute RNA per cell. It is not a differential-expression test. Missing estimates are shown as “undefined”, never zero.</p>
 <details><summary>Worked comparison</summary><p>With A/B/C=100 in both samples and D=100/900, totals are 400/1200. A’s CPM is 250,000/83,333.3. Three unchanged genes keep relative ratio factors at 1/1. With every sample-2 count doubled, factors are 1/2 and normalized counts agree.</p></details>'''),
-('02-fdr-simulator','Many tests: false positives and discoveries',22,'fdr', '''
+('02-fdr-simulator','Many tests: false positives and discoveries',24,'fdr', '''
 <p>Simulate independent p-values with known truth. Null p-values are Uniform(0,1); alternative p-values are U⁵ (Beta(0.2,1)). This is a teaching model, not simulated RNA counts or a sample-size calculator.</p>
 <div class="controls"><label>Tests<select id="tests" disabled><option>200</option><option selected>1000</option><option>5000</option></select></label><label>True alternatives<select id="fraction" disabled><option value="0">0%</option><option value="0.1" selected>10%</option><option value="0.2">20%</option></select></label><label>Threshold α<select id="alpha" disabled><option>.01</option><option selected>.05</option><option>.10</option></select></label><button id="next" disabled>New simulation</button><button id="repeat" disabled>Compare 20 simulations</button><button id="reset" disabled>Reset</button></div>
 <p class="result" id="summary" aria-live="polite">Select a simulation setting.</p><div id="output" class="table-scroll"></div><p id="repeats" role="status"></p>
 <p class="note">FDP is FP/max(R,1) in this draw; it is defined as 0 when there are no discoveries. FDR is its expectation over repeated draws, not a guarantee for each draw. The 20-simulation mean only estimates that expectation. Bonferroni targets family-wise error; BH targets FDR under suitable assumptions, satisfied by this independent simulation.</p>
 <details><summary>What should I predict?</summary><p>With 1,000 Uniform(0,1) null p-values and an unadjusted threshold of 0.05, the expected number selected is 50, but each draw varies. Any discovery in the all-null setting is false, so a draw’s FDP is either 0 or 1. Inspect repeated draws before interpreting a single outcome.</p></details>'''),
-('03-volcano-explorer','Volcano plot: effect size and statistical evidence',24,'volcano', '''
+('03-volcano-explorer','Volcano plot: effect size and statistical evidence',26,'volcano', '''
 <p>These 12 fictional genes match the notebook. Fold changes are descriptive ratios from synthetic normalized counts. P-values are hand-assigned for teaching; BH adjustment uses all 12 genes. No RNA-seq model was fitted and these are not real experimental findings.</p>
 <div class="controls"><label>Maximum adjusted p<select id="alpha" disabled><option value=".001">0.001</option><option value=".01">0.01</option><option value=".05" selected>0.05</option><option value=".25">0.25</option><option value="1">1.0</option></select></label><label>Minimum |log₂FC| <output id="lfc-value">1.0</output><input id="lfc" type="range" min="0" max="3" step=".1" value="1" disabled></label><button id="reset" disabled>Reset thresholds</button></div>
 <svg id="plot" viewBox="0 0 900 380" role="group" aria-label="Volcano plot with selectable fictional genes"></svg><p class="result" id="summary" role="status"></p><p id="detail" aria-live="polite">Select a point or use the full numerical table below.</p><div id="output" class="table-scroll"></div>

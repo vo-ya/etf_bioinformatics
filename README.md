@@ -160,7 +160,7 @@ BAM files; it needs an initial package install if pysam is missing. It is separa
 
 ## Week 6: RNA-seq
 
-- [Student lesson](weeks/week-06.html) and [30-slide presentation](presentations/week-06/index.html)
+- [Student lesson](weeks/week-06.html) and [32-slide presentation](presentations/week-06/index.html)
 - [Student notebook](practicals/week-06/exercise.ipynb) and [instructor explanations](practicals/week-06/solutions.ipynb)
 - [Teaching guide and 120-minute schedule](teaching/week-06.html)
 - [Adapted interactive tools](artifacts/week-06/README.md) and [figure provenance](diagrams/week-06/README.md)
