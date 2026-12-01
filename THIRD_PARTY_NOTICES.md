@@ -172,3 +172,20 @@ specification and GATK documentation in the materials. Presentation controls
 reuse this repository's existing browser deck. Notebook form packaging uses
 the shared helper, with its upstream license retained in
 `practicals/week-05/LICENSE.upstream.txt`.
+
+## Week 6 RNA-seq adaptations
+
+The three activities in `artifacts/week-06/` adapt the original
+`bioinformatis-web` normalization (`lecture-05/05-normalization.html`),
+multiple-testing (`lecture-06/04-fdr-simulator.html`), and volcano
+(`lecture-06/01-volcano-explorer.html`) tools. The splicing illustration adapts
+`diagrams/lecture-05/01-splicing-isoforms.svg`. Source revision:
+`fd22d8348aacc177e99fe67ee3d252ee59fc9306`.
+
+The upstream Apache-2.0 license remains in
+[third_party/bioinformatis-web-LICENSE](third_party/bioinformatis-web-LICENSE).
+[Tool provenance](artifacts/week-06/README.md) and
+[figure provenance](diagrams/week-06/README.md) describe modifications, including
+new synthetic datasets, strict validation, explicit missing estimates, and
+corrected FDP/FDR and simulation labels. Six other Week 6 figures, lesson prose,
+notebook tasks, and teaching examples were created for this course version.

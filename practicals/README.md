@@ -16,6 +16,11 @@ are optional.
 | 4 | [Guided Python workshop](week-04/exercise.ipynb) | [Instructor answers](week-04/solutions.ipynb) |
 | 5 | [Variant evidence and structural variants](week-05/exercise.ipynb) | [Instructor answers](week-05/solutions.ipynb) |
 | 5 additional | [BAM files in Python](week-05/bam_exercise.ipynb) | [BAM instructor answers](week-05/bam_solutions.ipynb) |
+| 6 | [RNA-seq counts and interpretation](week-06/exercise.ipynb) | [Instructor explanations](week-06/solutions.ipynb) |
+
+## Week 6 RNA-seq
+
+The [Week 6 notebook](week-06/README.md) explores synthetic counts, normalization, replicate plots, PCA, and a supplied illustrative results table. It uses NumPy and Matplotlib and takes 60–90 minutes separately from class. The p-values are hand-assigned teaching inputs; no differential-expression model is fitted.
 
 ## Week 5 variant evidence
 

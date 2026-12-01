@@ -5,12 +5,14 @@
 **Student projects:** [Project catalogue and final submission requirements](projects/README.md)
 — seven research and seven coding options, including LLM projects.
 
-A ten-week introductory course for engineering students. **Weeks 1–5 are published**.
+A ten-week introductory course for engineering students. **Weeks 1–6 are published**.
 Weeks 1–3 include lessons, browser presentations, interactive activities,
 Colab homework, and instructor guides. Week 4 adds a guided Python workshop,
 a Smith–Waterman simulator, and research and coding project examples.
 Week 5 adds variant calling and structural variants, interactive slides,
-a guided exercise, and a separate BAM practical. Later weeks will be published separately.
+a guided exercise, and a separate BAM practical. Week 6 adds RNA-seq, three interactive
+activities, and a guided notebook. Its class has 120 teaching minutes with any break
+additional; the notebook is separate 60–90-minute practice. Later weeks will be published separately.
 
 ## Week 1: Reading life as data
 
@@ -156,11 +158,23 @@ The additional BAM notebook uses pysam to create, inspect, filter, and write rea
 BAM files; it needs an initial package install if pysam is missing. It is separate
 75–90-minute practice, with locally generated data and no genome download.
 
-RNA abundance is displaced from Week 5. Its placement and the scope of Week 6
-(expression statistics in the existing map) need revision before those
-materials are authored; the course remains ten weeks.
+## Week 6: RNA-seq
 
-## Homework and authoring
+- [Student lesson](weeks/week-06.html) and [30-slide presentation](presentations/week-06/index.html)
+- [Student notebook](practicals/week-06/exercise.ipynb) and [instructor explanations](practicals/week-06/solutions.ipynb)
+- [Teaching guide and 120-minute schedule](teaching/week-06.html)
+- [Adapted interactive tools](artifacts/week-06/README.md) and [figure provenance](diagrams/week-06/README.md)
+
+The lesson connects RNA sampling and counts to normalization, experimental design,
+replicate plots, PCA, effect sizes, multiple testing, volcano plots, and heatmaps.
+It uses 120 teaching minutes; a suggested ten-minute break is additional.
+The notebook is separate 60–90-minute practice with selected in-class demonstrations.
+Three tools adapt normalization, false-discovery simulation, and volcano exploration
+from the original bioinformatis-web repository. Counts are synthetic; p-values in
+the shared result table are hand-assigned teaching inputs, with BH adjustment
+calculated over all 12 genes. No differential-expression model is fitted.
+
+## Week 1 homework and authoring
 
 The notebooks contain their own deterministic teaching dataset and need no
 repository clone, Drive mount, data download, or package installation.

@@ -1,0 +1,2 @@
+/* Week 6 shares Week 3's reading layout and keeps the shorter schedule explicit. */
+@media(max-width:600px){.intro-topbar{align-items:flex-start;}.topbar-links{flex-wrap:wrap;justify-content:flex-end;}}
