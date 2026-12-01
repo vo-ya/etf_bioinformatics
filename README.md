@@ -5,14 +5,16 @@
 **Student projects:** [Project catalogue and final submission requirements](projects/README.md)
 — seven research and seven coding options, including LLM projects.
 
-A ten-week introductory course for engineering students. **Weeks 1–6 are published**.
+A ten-week introductory course for engineering students. **Weeks 1–7 are published**.
 Weeks 1–3 include lessons, browser presentations, interactive activities,
 Colab homework, and instructor guides. Week 4 adds a guided Python workshop,
 a Smith–Waterman simulator, and research and coding project examples.
 Week 5 adds variant calling and structural variants, interactive slides,
 a guided exercise, and a separate BAM practical. Week 6 adds RNA-seq, three interactive
 activities, and a guided notebook. Its class has 120 teaching minutes with any break
-additional; the notebook is separate 60–90-minute practice. Later weeks will be published separately.
+additional; the notebook is separate 60–90-minute practice. Week 7 adds protein
+structure and AlphaFold, two local interactive tools, and a class worksheet,
+also within 120 teaching minutes excluding breaks. Later weeks will be published separately.
 
 ## Week 1: Reading life as data
 
@@ -173,6 +175,24 @@ Three tools adapt normalization, false-discovery simulation, and volcano explora
 from the original bioinformatis-web repository. Counts are synthetic; p-values in
 the shared result table are hand-assigned teaching inputs, with BH adjustment
 calculated over all 12 genes. No differential-expression model is fitted.
+
+## Week 7: Protein structure and AlphaFold
+
+- [Student lesson](weeks/week-07.html) and [33-slide presentation](presentations/week-07/index.html)
+- [Class exploration worksheet](practicals/week-07/exercise.html)
+- [Teaching guide and 120-minute schedule](teaching/week-07.html)
+- [Structure explorer](artifacts/week-07/01-structure-explorer.html) and [confidence lab](artifacts/week-07/02-confidence-lab.html)
+
+A visual, discussion-led lecture using haemoglobin, lysozyme, and an antibody.
+Students rotate real experimental structures, distinguish local confidence from
+relative domain placement, and propose experiments to test biological claims.
+The 120 teaching minutes exclude any break. The worksheet is used within class;
+its optional 15–20-minute extension is separate. No coding notebook or live
+AlphaFold run is required. The core tools work with local assets.
+
+Week 7 now covers the introductory protein material. Single-cell analysis is
+not assigned a replacement week; the Week 9 topic remains to be confirmed.
+
 
 ## Week 1 homework and authoring
 

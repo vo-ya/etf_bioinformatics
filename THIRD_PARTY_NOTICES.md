@@ -189,3 +189,26 @@ The upstream Apache-2.0 license remains in
 new synthetic datasets, strict validation, explicit missing estimates, and
 corrected FDP/FDR and simulation labels. Six other Week 6 figures, lesson prose,
 notebook tasks, and teaching examples were created for this course version.
+
+## Week 7 experimental structure data
+
+The original Week 7 viewer and SVG figures use reduced coordinates from PDB
+entries [1A3N](https://www.rcsb.org/structure/1A3N),
+[1LYZ](https://www.rcsb.org/structure/1LYZ), and
+[1IGT](https://www.rcsb.org/structure/1IGT), retrieved on 2026-12-01.
+PDB archive data are released under the [CC0 1.0 public-domain dedication](https://www.wwpdb.org/about/usage-policies).
+Entry attribution, download URLs, transformations, and source checksums are
+recorded in [the activity documentation](artifacts/week-07/README.md) and its
+compact dataset. Images were newly rendered from the coordinates; no RCSB
+illustrations are copied. The confidence activity contains original synthetic
+examples, not AlphaFold model output. Scientific references are linked in the
+[Week 7 lesson](weeks/week-07.html#sources).
+
+## Week 7 Nobel Week photograph
+
+`assets/week-07/demis-hassabis-nobel-week-2024.jpg` is a Wikimedia thumbnail
+of [Demis Hassabis, 2024 Nobel Prize Laureate in Chemistry 5 (cropped)](https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_5_(cropped).jpg).
+Photograph by John Sears, 7 December 2024, Stockholm; crop by Zio27.
+Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The existing Commons crop is used without further edits; it remains under
+that license. Credit and source/license links appear on slide 20.
