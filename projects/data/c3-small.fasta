@@ -1,0 +1,8 @@
+>composition_demo synthetic 22-base sequence for window sizes 4 and 8
+AAAAGGCCNNNN
+ATGCGCGCAT
+>unknown_demo synthetic denominator example
+GCNNA
+>lowercase_demo synthetic wrapped lowercase example
+atgc
+GCnn

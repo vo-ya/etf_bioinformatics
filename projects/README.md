@@ -18,7 +18,7 @@ separate literature-review assignment is required**. Coding assumes intermediate
 Python: functions, lists and dictionaries, file input, debugging, and plotting.
 
 [Research options](#research-projects) · [Coding options](#coding-projects) ·
-[Four detailed briefs](#detailed-project-briefs) ·
+[Detailed project briefs](#detailed-project-briefs) ·
 [Final submission](#final-submission) ·
 [Week 4 lesson](https://vo-ya.github.io/etf_bioinformatics/weeks/week-04.html)
 
@@ -45,13 +45,13 @@ you do not need to reproduce a computational pipeline or run an LLM.
 | --- | --- | --- |
 | C1 | [Genome-region browser](#c1-genome-region-browser) | Load a small reference and annotations, navigate a region, and display GC and feature tracks on a shared coordinate axis. |
 | C2 | [LLM question-answering with source checks](#c2-llm-question-answering-with-source-checks) | Retrieve relevant bioinformatics passages, generate answers with source IDs, and evaluate correctness, source support, and abstention. |
-| C3 | DNA composition explorer | Load FASTA, compare GC windows and unknown-base handling, and export tested plots and tables. |
+| C3 | [DNA composition explorer](#c3-dna-composition-explorer) | Load FASTA, compare GC windows and unknown-base handling, and export tested plots and tables. |
 | C4 | Coverage simulator | Compare seeded read-sampling patterns using depth, breadth, and the longest uncovered interval. |
 | C5 | Exact-match explorer | Display overlapping matches on both strands and test coordinates against hand-worked examples. |
 | C6 | FASTQ quality report | Validate a small FASTQ subset and compare read retention under two quality-filtering rules. |
 | C7 | LLM study-field extractor | Extract organism, method, and sample size from ten open abstracts into a table, testing against manual labels and preserving missing values. |
 
-C1 and C2 have detailed briefs below. C3–C7 use the same coding submission
+C1–C3 have detailed briefs below. C4–C7 use the same coding submission
 requirements: data handling, a meaningful comparison, automated checks, an exported
 figure or table, and a reproducible run. A notebook interface or parameter cells
 are sufficient. Reusing course code with attribution is allowed, but rerunning
@@ -206,6 +206,144 @@ replace a working model integration.
 **Scope:** One topic, one model, 10–15 passages, and 12 questions. Fine-tuning,
 web crawling, a vector database, and deployment are outside the core. Comparing a
 second retrieval method is an optional extension after the core works.
+
+### C3. DNA composition explorer
+
+**Question:** How do window size and the treatment of unknown bases change the
+GC profile reported for a DNA sequence?
+
+Build a Python notebook or small application that reads FASTA, measures sequence
+composition in consecutive windows, and compares the results. A notebook with
+parameter cells is sufficient. Organize parsing, window calculations, plotting,
+and export into functions so that the calculations can be tested independently.
+
+#### Required input and calculations
+
+- Load a FASTA file containing one or more records. A header starts with `>`;
+  use its first whitespace-separated word as the sequence ID. Join wrapped
+  sequence lines within each record, ignore blank lines, and normalize lowercase
+  letters to uppercase. Keep records separate when calculating windows.
+- Support `A`, `C`, `G`, `T`, and `N`; `N` means an unknown base. Give clear errors
+  for a missing file, an empty file, sequence before the first header, a missing
+  or duplicate ID, a record without sequence, or an unsupported character. Do
+  not silently delete unsupported letters or treat them as known bases.
+- Accept a positive integer window size. Start at position 0 and use
+  non-overlapping windows with step equal to that size. Include a shorter final
+  window and report its actual length. A record shorter than the chosen size
+  produces one short window. Never join the end of one record to the next.
+- Use **zero-based, end-exclusive coordinates**: `[start, end)` contains
+  `end − start` bases. Count G/C bases, known A/C/G/T bases, and N bases in each
+  window. Calculate both percentages below, including for short final windows.
+
+| Measure | Calculation | Interpretation |
+| --- | --- | --- |
+| GC across all positions | `100 × (G + C) / actual window length` | Fraction of positions observed as G or C; N stays in the denominator. |
+| GC among known bases | `100 × (G + C) / (A + C + G + T)` | GC fraction conditional on a base being known; N is excluded. |
+
+If a window contains only N, the first measure is 0%, while the second is
+**undefined**. Represent the latter as `None` or `NaN` in Python, a documented
+missing value in CSV, and a gap in the plot. Neither measure recovers the true
+composition of the unknown bases. Do not label an all-N window as known AT-rich
+sequence. Round only for display; preserve sufficient precision in exported data.
+
+#### Data to use
+
+1. **Small test FASTA:** [c3-small.fasta](data/c3-small.fasta)
+   ([raw download](https://raw.githubusercontent.com/vo-ya/etf_bioinformatics/main/projects/data/c3-small.fasta)).
+   This course-authored synthetic file contains three records: a 22-base
+   composition example, a five-base example with N, and an eight-base example
+   with lowercase letters and wrapped lines. Use it for the checks below; its
+   patterns are invented and do not describe an organism.
+2. **Public sequence:** bacteriophage lambda, accession **NC_001416.1**,
+   **48,502 bases**. Download the
+   [FASTA from NCBI](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001416.1&rettype=fasta&retmode=text)
+   and consult the [reference record](https://www.ncbi.nlm.nih.gov/nuccore/NC_001416.1).
+   Save a local copy and record the source URL, accession/version, download date,
+   and sequence length. Include this small public reference in your submission
+   so that the analysis can run without downloading it again.
+
+The lambda reference contains only A/C/G/T, so its two denominator policies should
+agree. Use the synthetic records to demonstrate their difference rather than
+claiming that the public reference contains unknown bases.
+
+#### Worked examples and expected results
+
+For `unknown_demo`, the sequence is `GCNNA`. There are two G/C bases, three
+known bases, and five positions: GC across all positions is `100 × 2/5 = 40%`,
+whereas GC among known bases is `100 × 2/3 ≈ 66.67%`.
+
+For `composition_demo`, the sequence is `AAAAGGCCNNNNATGCGCGCAT`.
+With window size 4, the expected rows are:
+
+| Interval | Sequence | Actual length | G/C count | N count | GC across all positions | GC among known bases |
+| --- | --- | --- | --- | --- | --- | --- |
+| `[0,4)` | `AAAA` | 4 | 0 | 0 | 0% | 0% |
+| `[4,8)` | `GGCC` | 4 | 4 | 0 | 100% | 100% |
+| `[8,12)` | `NNNN` | 4 | 0 | 4 | 0% | Undefined |
+| `[12,16)` | `ATGC` | 4 | 2 | 0 | 50% | 50% |
+| `[16,20)` | `GCGC` | 4 | 4 | 0 | 100% | 100% |
+| `[20,22)` | `AT` | 2 | 0 | 0 | 0% | 0% |
+
+With window size 8, the intervals become `[0,8)`, `[8,16)`, and `[16,22)`.
+Their GC percentages across all positions are **50%, 25%, and approximately
+66.67%**; among known bases they are **50%, 50%, and approximately 66.67%**.
+The first wider window combines the separate 0% and 100% regions into 50%.
+The last window has six bases, so use six, not eight, as its all-position denominator.
+
+For `lowercase_demo`, join the two lines and normalize to `ATGCGCNN`. With size
+8, expect length 8, four G/C bases, six known bases, and two N bases: **50%**
+across all positions and approximately **66.67%** among known bases.
+
+#### Required comparisons and exports
+
+- Run the synthetic file with window sizes **4 and 8**, and the public reference
+  with **100 and 1,000**. Calculate both denominator policies for every run.
+  Show both widths over the same reference coordinate range so that their
+  resolution can be compared. For the synthetic plot, select
+  `composition_demo`; retain all three records in the exported calculations.
+- Export labelled GC plots as PNG, SVG, or PDF. Identify the sequence, window
+  size, denominator policy, base coordinates, and percentage scale. For example,
+  plot each value at its window midpoint, `(start + end) / 2`, and document that
+  choice. Make missing known-base values visible as gaps.
+- Export a CSV table containing `sequence_id`, `window_size`, `start`, `end`,
+  `length`, `gc_count`, `known_count`, `n_count`, `gc_all_pct`, and
+  `gc_known_pct`. State how missing values are encoded. The table must agree
+  with the plotted values and retain the shorter final windows.
+- Explain one observed difference caused by changing window size and one caused
+  by handling N differently. Discuss the public sequence separately: report a
+  region where the widths give different local summaries, and explain why
+  composition alone does not identify a gene or establish biological function.
+
+#### Automated checks students must include
+
+Check the worked examples above, using a numerical tolerance for repeating
+fractions. Also test wrapped and lowercase input, multiple records without
+cross-record windows, a sequence shorter than the window, exact division into
+windows, and an all-N sequence. Check that intervals cover each record once,
+without overlap or gaps, and that `known_count + n_count == length`.
+
+Test the invalid inputs listed above and window sizes of zero, a negative
+number, and a non-integer. Read back an exported CSV and confirm its coordinates,
+counts, percentages, and missing values against the in-memory results. Use small
+fixtures with independently worked answers; a plot that looks plausible is not
+a substitute for checking its calculations.
+
+#### Final result and scope
+
+Submit runnable code or a notebook, the synthetic and public FASTA files with
+source credits, automated tests, exported plots and CSV results, and a
+**2–3-page technical report**. Include dependency versions, setup and run
+instructions, parameter values, and an example that reproduces the submitted
+outputs from a clean run. In the **eight-minute demonstration**, show a FASTA
+load, one window-size change, the N example, and a test or validation message.
+
+Keep this within the shared **six-week, approximately 24-hour-per-student**
+project budget. The core is FASTA input, the two comparisons, tested calculations,
+and reproducible exports. A web interface, overlapping windows, additional IUPAC
+ambiguity codes, or GC skew are optional extensions after the core works.
+Reused course code must be credited; develop and explain your own input handling,
+tests, comparisons, and sequence analysis. No additional interim submission is
+required.
 
 ## Final submission
 
