@@ -1,6 +1,6 @@
 # Week 7 interactive activities
 
-Both tools are original course implementations using the existing shared course styling and iframe resize helper. They run with local assets, with no CDN, login, external API, or prediction job.
+The protein tools are original course implementations using the existing shared course styling and iframe resize helper. They run with local assets, with no CDN, login, external API, or prediction job.
 
 ## Structure explorer
 
@@ -32,4 +32,18 @@ The optional real AlphaFold database entry is an external link, not a locally bu
 
 Edit `build_activities.py` for page content; `activities.js` for UI; `protein-core.js` for geometry and synthetic confidence rules. Rebuild pages with `python3 artifacts/week-07/build_activities.py`. Rebuild coordinate snapshots only when intentionally updating data with `python3 artifacts/week-07/build_data.py`; review the source hashes and examples afterward.
 
-Run `node tests/test_week07_tools.js` and `python3 scripts/check_pilot.py`. Browser testing should additionally verify rotation, residue/chain selection, feature display, confidence controls, reset, keyboard access, mobile width, and both return-to-slide links (14 and 25).
+Run `node tests/test_week07_tools.js` and `python3 scripts/check_pilot.py`. Browser testing should additionally verify rotation, residue/chain selection, feature display, confidence controls, reset, keyboard access, mobile width, and return-to-slide links (16 and 19).
+
+## Medical evidence activity
+
+`03-medical-evidence.html`, `medical-evidence.css`, and `medical-evidence.js` are
+hand-authored sources. Reveal the image observation, current records, earlier
+report, and example summary. Change the symptom-note date to demonstrate why
+old symptoms cannot be presented as current. Previous/next/reset controls preserve
+a consistent state; without JavaScript, all evidence and the default summary show.
+
+The radiograph is a real published teaching image (see the asset credits). The
+records are fictional and unrelated to its original patient. Summaries use fixed
+authored rules: no MedGemma API call, inference, upload, or performance measurement
+is involved. The return link opens slide 34. Browser checks should cover both note
+dates, source links, reveal order, reset, and the no-JavaScript fallback.

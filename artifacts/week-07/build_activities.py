@@ -1,6 +1,6 @@
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-pages=[('01-structure-explorer','Explore three protein structures',14,'structures', '''
+pages=[('01-structure-explorer','Explore three protein structures',16,'structures', '''
 <p>Rotate real experimental structures and compare their chains. The lines connect resolved C-alpha atoms: one backbone marker per amino acid. They are not a molecular surface or an all-atom rendering.</p>
 <div class="controls"><label>Protein <select id="protein"><option value="1A3N">Haemoglobin · 1A3N</option><option value="1LYZ">Lysozyme · 1LYZ</option><option value="1IGT">Antibody · 1IGT</option></select></label><label>Show <select id="chain"></select></label><label><input type="checkbox" id="features" checked>Highlight heme / catalytic region</label></div>
 <p id="model-summary" class="result" aria-live="polite"></p><canvas id="structure" width="960" height="540" tabindex="0" aria-label="Protein backbone view. Drag or use arrow keys to rotate. Use residue selection below for text details."></canvas>
@@ -9,7 +9,7 @@ pages=[('01-structure-explorer','Explore three protein structures',14,'structure
 <section class="exercise"><h2>Predict, then inspect</h2><p id="question"></p><details id="worked"><summary>Discuss the observation</summary><p id="answer"></p></details></section>
 <p><a id="source" href="https://www.rcsb.org/structure/1A3N" target="_blank" rel="noopener">Open 1A3N in RCSB PDB</a> for full atomic and surface views.</p>
 <details><summary>Text alternative and offline observations</summary><p>Haemoglobin 1A3N contains four chains and four heme groups. Lysozyme 1LYZ contains one chain; Glu35 and Asp52 contribute to its catalytic region. Antibody 1IGT contains two heavy and two light chains, with no antigen bound. These observations are available in the static figures on the lesson page.</p></details>
-'''),('02-confidence-lab','Confident pieces, uncertain arrangement',25,'confidence', '''
+'''),('02-confidence-lab','Confident pieces, uncertain arrangement',19,'confidence', '''
 <p><strong>All values and shapes in this activity are invented.</strong> This 80-residue example has domain A (1–35), a linker (36–45), and domain B (46–80). It illustrates how to read confidence; it is not an AlphaFold prediction or a folding simulation.</p>
 <div class="controls"><label>Prediction scenario <select id="scenario"><option value="uncertain">Uncertain domain arrangement</option><option value="fixed">Confident domain arrangement</option></select></label><button id="pae-reset">Reset</button></div>
 <h2>Local confidence stays the same</h2><div id="local-confidence" class="confidence-bars" role="img" aria-label="Synthetic pLDDT: domain A 94, linker 45, domain B 92."></div><p>Domain A: pLDDT 94 · linker: 45 · domain B: 92. Blue means high local confidence; orange means very low local confidence.</p>

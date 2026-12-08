@@ -211,4 +211,30 @@ of [Demis Hassabis, 2024 Nobel Prize Laureate in Chemistry 5 (cropped)](https://
 Photograph by John Sears, 7 December 2024, Stockholm; crop by Zio27.
 Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The existing Commons crop is used without further edits; it remains under
-that license. Credit and source/license links appear on slide 20.
+that license. Credit and source/license links appear on slide 18.
+
+## Week 7 AI/ML medical-image case
+
+The teaching radiograph `assets/week-07/chest-radiograph.jpg` is by Mikael
+Häggström, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:X-ray_of_lobar_pneumonia.jpg),
+under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The original
+arrow is retained. The accompanying course EHR is fictional and does not describe
+the original patient. See [asset provenance](assets/week-07/README.md).
+
+The AI/ML topic selection draws on `bioinformatis-web` Lectures 16 and 26. New
+slide prose and the medical-evidence activity are authored for this course.
+
+## Week 7 AI/ML figures and example repositories
+
+The deck and lesson include figures from DeepVariant (Google), Cellpose (HHMI),
+RFdiffusion (University of Washington), Nucleotide Transformer / SegmentNT
+(Dalla-Torre et al., InstaDeep), and scikit-learn, plus Vaccinationist’s
+public-domain caffeine drawing from Wikimedia Commons. Full source URLs,
+credits, license notices, and the panels displayed on slides are recorded in
+[the Week 7 asset documentation](assets/week-07/README.md#aiml-figures).
+
+BSD notices are preserved in [assets/week-07/licenses](assets/week-07/licenses).
+The SegmentNT figure and displayed crop retain CC BY-NC-SA 4.0. Cellpose separately
+specifies CC-BY-NC terms for its annotated dataset and training data. These
+third-party terms are not replaced by the repository’s license. Public code
+repositories linked in the lesson have their own code, data, and weight terms.

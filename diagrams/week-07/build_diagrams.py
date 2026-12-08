@@ -39,7 +39,7 @@ for x,y in [(260,190),(310,200),(270,250),(330,260),(235,230)]:body+=f'<circle c
 for x,y in [(170,180),(210,130),(360,145),(425,235),(350,340),(185,290)]:body+=f'<circle cx="{x}" cy="{y}" r="18" fill="#325eaa"/>'
 body+=label(530,130,'Many nonpolar side chains pack inside.',27)+label(530,195,'Polar groups can interact with water.',27)+label(530,260,'Hydrogen bonds and other interactions',27)+label(530,295,'help stabilise the structure.',27)+label(530,375,'Schematic tendency, not a folding simulation.',21,'#526071')
 svg('folding',body,'Schematic soluble protein with nonpolar side chains clustered internally and polar groups at the surface. Real folds also depend on backbone interactions, environment, and sequence.')
-body=label(40,50,'An amino-acid sequence',27)+label(40,100,'Related sequences + structural examples',27)
+body=label(40,50,'An amino-acid sequence',27)+label(40,100,'Related sequences + templates',27)
 body+='<path d="M550 95H680m-14 -10 14 10-14 10" stroke="#0d7377" stroke-width="5" fill="none"/>'
 body+=label(725,85,'Learned model',30)+label(725,125,'(AlphaFold2 overview)',21,'#526071')
 body+='<path d="M850 155V220m-10 -14 10 14 10-14" stroke="#0d7377" stroke-width="5" fill="none"/>'

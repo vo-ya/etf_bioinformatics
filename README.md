@@ -12,8 +12,8 @@ a Smith–Waterman simulator, and research and coding project examples.
 Week 5 adds variant calling and structural variants, interactive slides,
 a guided exercise, and a separate BAM practical. Week 6 adds RNA-seq, three interactive
 activities, and a guided notebook. Its class has 120 teaching minutes with any break
-additional; the notebook is separate 60–90-minute practice. Week 7 adds protein
-structure and AlphaFold, two local interactive tools, and a class worksheet,
+additional; the notebook is separate 60–90-minute practice. Week 7 adds AI and ML in life sciences, including AlphaFold and MedGemma,
+three local interactive tools, and a class discussion worksheet,
 also within 120 teaching minutes excluding breaks. Later weeks will be published separately.
 
 ## Week 1: Reading life as data
@@ -176,22 +176,21 @@ from the original bioinformatis-web repository. Counts are synthetic; p-values i
 the shared result table are hand-assigned teaching inputs, with BH adjustment
 calculated over all 12 genes. No differential-expression model is fitted.
 
-## Week 7: Protein structure and AlphaFold
+## Week 7: AI and ML in life sciences
 
-- [Student lesson](weeks/week-07.html) and [33-slide presentation](presentations/week-07/index.html)
-- [Class exploration worksheet](practicals/week-07/exercise.html)
+- [Student lesson](weeks/week-07.html) and [41-slide presentation](presentations/week-07/index.html)
+- [Class discussion worksheet](practicals/week-07/exercise.html)
 - [Teaching guide and 120-minute schedule](teaching/week-07.html)
-- [Structure explorer](artifacts/week-07/01-structure-explorer.html) and [confidence lab](artifacts/week-07/02-confidence-lab.html)
+- [Structure explorer](artifacts/week-07/01-structure-explorer.html), [confidence lab](artifacts/week-07/02-confidence-lab.html), and [medical evidence activity](artifacts/week-07/03-medical-evidence.html)
 
-A visual, discussion-led lecture using haemoglobin, lysozyme, and an antibody.
-Students rotate real experimental structures, distinguish local confidence from
-relative domain placement, and propose experiments to test biological claims.
-The 120 teaching minutes exclude any break. The worksheet is used within class;
-its optional 15–20-minute extension is separate. No coding notebook or live
-AlphaFold run is required. The core tools work with local assets.
+A discussion-led lecture on genomics, cell images, AlphaFold, molecule design,
+biological language models, MedGemma, and model evaluation. The medical case uses
+a published teaching radiograph with unrelated fictional EHR records and authored
+summaries; no live model inference is performed. Activities fit within the 120
+teaching minutes, with any break additional. The core tools use local assets.
 
-Week 7 now covers the introductory protein material. Single-cell analysis is
-not assigned a replacement week; the Week 9 topic remains to be confirmed.
+Single-cell analysis is not assigned a replacement week; the Week 9 topic remains
+to be confirmed.
 
 
 ## Week 1 homework and authoring

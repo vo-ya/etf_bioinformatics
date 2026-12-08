@@ -1,5 +1,12 @@
-# Week 7 class exploration
+# Week 7 class discussion worksheet
 
-[Open the worksheet](exercise.html). This is a browser/print worksheet used inside the lecture’s structure and confidence activities. It requires no Python, local software installation, or AlphaFold job.
+[Open the worksheet](exercise.html). Its questions accompany activities within the
+120-minute AI/ML lecture: variant evidence, cell segmentation, AlphaFold confidence,
+molecule selection, medical images plus EHR context, and evaluation.
 
-Students record one observation, a limitation, and an appropriate next measurement. The [teaching guide](../../teaching/week-07.html#answers) provides worked answers. The optional 15–20-minute database extension is separate from the 120 teaching minutes and introduces no new required submission.
+The medical case uses a published teaching radiograph, fictional records, and an
+authored summary. It does not run MedGemma. No additional required homework,
+Python installation, account, or patient-data upload is needed.
+
+[Teaching notes and answers](../../teaching/week-07.html#answers) include fallback
+observations when interactive tools are unavailable.
