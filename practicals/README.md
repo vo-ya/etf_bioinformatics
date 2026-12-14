@@ -18,6 +18,12 @@ are optional.
 | 5 additional | [BAM files in Python](week-05/bam_exercise.ipynb) | [BAM instructor answers](week-05/bam_solutions.ipynb) |
 | 6 | [RNA-seq counts and interpretation](week-06/exercise.ipynb) | [Instructor explanations](week-06/solutions.ipynb) |
 
+## Combined practical · From FASTQ to a chatbot
+
+[Student notebook](pipeline-chat/exercise.ipynb) · [Instructor answers](pipeline-chat/solutions.ipynb) · [Teaching schedule and setup](pipeline-chat/README.md)
+
+Students run a Bash workflow on fictional reads, then use a locally loaded language model to rerun it and compare the variant calls. The two parts take 45 minutes each. This notebook installs command-line tools and downloads about 1 GB of model weights.
+
 ## Week 6 RNA-seq
 
 The [Week 6 notebook](week-06/README.md) explores synthetic counts, normalization, replicate plots, PCA, and a supplied illustrative results table. It uses NumPy and Matplotlib and takes 60–90 minutes separately from class. The p-values are hand-assigned teaching inputs; no differential-expression model is fitted.
