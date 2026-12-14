@@ -2,6 +2,8 @@
 
 **Course website:** [vo-ya.github.io/etf_bioinformatics](https://vo-ya.github.io/etf_bioinformatics/)
 
+**90-minute practical:** [From FASTQ to a chatbot that reruns the analysis](#from-fastq-to-a-chatbot-that-reruns-the-analysis)
+
 **Student projects:** [Project catalogue and final submission requirements](projects/README.md)
 — seven research and seven coding options, including LLM projects.
 
@@ -192,6 +194,27 @@ teaching minutes, with any break additional. The core tools use local assets.
 Single-cell analysis is not assigned a replacement week; the Week 9 topic remains
 to be confirmed.
 
+
+## From FASTQ to a chatbot that reruns the analysis
+
+[Open the student notebook in Colab](https://colab.research.google.com/github/vo-ya/etf_bioinformatics/blob/main/practicals/pipeline-chat/exercise.ipynb) ·
+[Download the notebook](practicals/pipeline-chat/exercise.ipynb) ·
+[Instructor answers in Colab](https://colab.research.google.com/github/vo-ya/etf_bioinformatics/blob/main/practicals/pipeline-chat/solutions.ipynb) ·
+[Teaching guide](practicals/pipeline-chat/README.md)
+
+This separate **90-minute practical** combines variant calling from Week 5
+with model evaluation from Week 7.
+
+1. **Run the Bash pipeline (45 min).** Align simulated FASTQ reads with BWA,
+   sort and index the BAM file with SAMtools, then call variants with BCFtools.
+   Check the genotype and allele counts against the known change in the sample.
+2. **Connect the chatbot (45 min).** Load Qwen2.5-0.5B-Instruct and ask it to
+   rerun the same Bash steps in a fresh directory. Compare the two VCFs and
+   check the model’s explanation against the read counts.
+
+Use the same Colab runtime for both parts. Setup requires internet access to
+install the tools and download about 1 GB of model weights. A CPU works, and
+a GPU can speed up inference. No API key is needed.
 
 ## Week 1 homework and authoring
 
